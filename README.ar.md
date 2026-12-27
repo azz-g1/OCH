@@ -24,6 +24,17 @@
 
 <sub>تعرض اللقطات الواجهة الحقيقية ببيانات تجريبية.</sub>
 
+## ماذا يعني «Herdr» هنا؟
+
+يُطلق الاسم في OCH على شيئين مختلفين:
+
+- **فرق Herdr** هي الميزة الأساسية: العمّال والمنسّق والخطة. كُتبت في هذا المستودع، وتعمل على جلسات OpenCode ورسائله وأذوناته.
+- **‏herdr-core** (`hc`) هو برنامج الطرفيات الأصلي من Herdr. يُضمَّن في التطبيق من أجل **طرفية Herdr** التي يمكنك فتحها في محادثة الفريق.
+
+لا يعمل العمّال من خلال `hc` افتراضيًا. يشغّل OCH أدوات Claude Code وCodex وAntigravity مباشرة، فتظهر نصوصها وطلبات أذوناتها داخل المحادثة. ما زال في الكود وضع أقدم يشغّلها في طرفيات `hc`. لاستخدامه اضبط `OPENCODE_HERDR_HC=1` للخدمة الخلفية الخاصة بـ OCH.
+
+أي أن OCH ينقل فكرة Herdr إلى OpenCode، لكنه ليس دمجًا كاملًا للبرنامجين. فتح طرفية العامل نفسه متاح في الوضع الأقدم فقط، ودعم herdr-core للأجهزة الأخرى غير مربوط بالفرق.
+
 ## ما الذي أضفته؟
 
 ### الجديد في 3.2.0
@@ -123,7 +134,7 @@ export OPENCODE_VERSION=$(node -p 'require("./packages/desktop/package.json").ve
 | المشروع | ما يستخدمه OCH | الترخيص |
 | --- | --- | --- |
 | [OpenCode](https://github.com/anomalyco/opencode) | أساس التطبيق كله | [MIT](LICENSE)، ‏Copyright (c) 2025 opencode |
-| [herdr-core](https://github.com/herdrdev/herdr-core) | يشغّل طرفيات عمّال سطر الأوامر، ويُضمَّن في التطبيق عند بنائه | [Apache 2.0](packages/desktop/resources/herdr-core-license.txt) |
+| [herdr-core](https://github.com/herdrdev/herdr-core) | يشغّل طرفية Herdr، ولا يشغّل العمّال إلا في وضع `hc` الأقدم. يُضمَّن في التطبيق عند بنائه | [Apache 2.0](packages/desktop/resources/herdr-core-license.txt) |
 | التعديلات في هذا المستودع | كل ما ورد في «ما الذي أضفته؟» | [MIT](LICENSE)، مثل OpenCode |
 
 - ترخيص OpenCode وسجل تعديلاته الكامل محفوظان في هذا المستودع. المشروع الأصلي في [opencode.ai](https://opencode.ai).

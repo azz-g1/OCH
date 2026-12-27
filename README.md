@@ -23,6 +23,17 @@ OpenCode is an open source AI coding agent. OCH starts from its desktop app (Ope
 
 <sub>The screenshots show the real interface with made-up demo data.</sub>
 
+## What "Herdr" means here
+
+OCH uses the name for two different things:
+
+- **Herdr teams** are the main feature: the workers, the coordinator and the plan. They are written in this repository and run on OpenCode's own sessions, messages and permissions.
+- **herdr-core** (`hc`) is the original Herdr terminal program. The app bundles it for the **Herdr terminal** you can open in a team conversation.
+
+By default the workers do not run through `hc`. OCH starts Claude Code, Codex and Antigravity directly, so their text and permission requests appear in the conversation. An older mode that runs them in `hc` terminals is still in the code. To use it, set `OPENCODE_HERDR_HC=1` for OCH's background service.
+
+So OCH brings the idea of Herdr into OpenCode, but it is not a full merge of the two programs. Opening a worker's own terminal works only in the older mode, and herdr-core's support for other machines is not connected to the teams.
+
 ## What I added
 
 ### New in 3.2.0
@@ -120,7 +131,7 @@ OCH stands on other people's work, and most of the code in this repository is Op
 | Project | What OCH uses | License |
 | --- | --- | --- |
 | [OpenCode](https://github.com/anomalyco/opencode) | The base of the whole app | [MIT](LICENSE), Copyright (c) 2025 opencode |
-| [herdr-core](https://github.com/herdrdev/herdr-core) | Runs terminals for command-line workers. The built app bundles it. | [Apache 2.0](packages/desktop/resources/herdr-core-license.txt) |
+| [herdr-core](https://github.com/herdrdev/herdr-core) | Runs the Herdr terminal, and the workers only in the older `hc` mode. The built app bundles it. | [Apache 2.0](packages/desktop/resources/herdr-core-license.txt) |
 | The changes in this repository | Everything under "What I added" | [MIT](LICENSE), the same as OpenCode |
 
 - OpenCode's license and full commit history are kept in this repository. For the original project, see [opencode.ai](https://opencode.ai).
